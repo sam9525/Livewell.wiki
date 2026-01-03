@@ -1,5 +1,3 @@
-# Application Health Check
-
 ## GET /health
 
 ### Request Example
@@ -7,7 +5,7 @@
 curl -X GET "https://api.example.com/health
 ```
 
-### Response
+### Response Example
 ```json
 {
   "statusCode": 200, 
@@ -32,7 +30,7 @@ curl -X GET "https://api.example.com/api/google/auth \
   }'
 ```
 
-### Response
+### Response Example
 ```json
 {
   "statusCode" 200,
@@ -46,3 +44,118 @@ curl -X GET "https://api.example.com/api/google/auth \
 - 401: Invalid Google ID token
 - 404: Not found
 - 500: Authentication error / Failed to create auth user
+
+## POST /api/profile
+
+Insert user profile into database.
+
+### Request Example
+
+```bash
+curl -X GET "https://api.example.com/api/profile \
+  -H "Authorization": "Bearer $jwtToken" \
+  -H "Content-Type": "application/json" \
+  -d '{
+    "ageRange": "61 - 70",  
+    "gender": "Female",  
+    "exerciseFrequency": "2 - 3 times a week",  
+    "exerciseTypes": ["Walking", "Yoga"],  
+    "socialFrequency": "Once a week",  
+    "mainGoals": ["Get fitter", "Improve mental wellbeing"],  
+    "takesMedications": true,  
+    "medicationDetails": "Aspirin daily, Vitamin D",
+  }'
+```
+
+### Response Example
+```json
+{
+  "statusCode" 200,
+  "message": "Profile created successfully.",
+}
+```
+
+### Status Codes
+- 200: Success
+- 400: User not found in Supabase
+- 401: Invalid JWT token
+- 404: Not found
+- 409: Profile already exists
+- 500: Authentication error / Failed to insert profile
+
+## PUT /api/profile
+
+Update user's profile.
+
+### Request Example
+
+```bash
+curl -X GET "https://api.example.com/api/profile \
+  -H "Authorization": "Bearer $jwtToken" \
+  -H "Content-Type": "application/json" \
+  -d '{
+    "ageRange": "61 - 70",  
+    "gender": "Female",  
+    "exerciseFrequency": "2 - 3 times a week",  
+    "exerciseTypes": ["Walking", "Yoga"],  
+    "socialFrequency": "Once a week",  
+    "mainGoals": ["Get fitter", "Improve mental wellbeing"],  
+    "takesMedications": true,  
+    "medicationDetails": "Aspirin daily, Vitamin D",
+    "frailtyScore": 2.5,  
+    "postcode": "5000",  
+    "suburb": "Adelaide"  
+  }'
+```
+
+### Response Example
+```json
+{
+  "statusCode" 200,
+  "message": "Profile updated successfully.",
+}
+```
+
+### Status Codes
+- 200: Success
+- 400: User not found in Supabase
+- 401: Invalid JWT token
+- 404: Not found
+- 500: Authentication error / Failed to insert user's profile
+
+## GET /api/profile
+
+Get user's profile.
+
+### Request Example
+
+```bash
+curl -X GET "https://api.example.com/api/profile \
+  -H "Authorization": "Bearer $jwtToken" \
+```
+
+### Response Example
+```json
+{
+  "statusCode" 200,
+  "message": "Profile updated successfully.",
+  "ageRange": "61 - 70",  
+  "gender": "Female",  
+  "exerciseFrequency": "2 - 3 times a week",  
+  "exerciseTypes": ["Walking", "Yoga"],  
+  "socialFrequency": "Once a week",  
+  "mainGoals": ["Get fitter", "Improve mental wellbeing"],  
+  "takesMedications": true,  
+  "medicationDetails": "Aspirin daily, Vitamin D",
+  "frailtyScore": 2.5,  
+  "postcode": "5000",  
+  "suburb": "Adelaide"   
+}
+```
+
+### Status Codes
+- 200: Success
+- 400: User not found in Supabase
+- 401: Invalid JWT token
+- 404: Not found
+- 500: Authentication error / Failed to get user's profile
