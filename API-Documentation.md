@@ -47,7 +47,7 @@ curl -X GET "https://api.example.com/api/google/auth \
 
 ## POST /api/profile
 
-Insert user profile into database.
+Insert user's info into database (users_info table).
 
 ### Request Example
 
@@ -71,7 +71,7 @@ curl -X GET "https://api.example.com/api/profile \
 ```json
 {
   "statusCode" 200,
-  "message": "Profile created successfully.",
+  "message": "User's info created successfully.",
 }
 ```
 
@@ -80,8 +80,8 @@ curl -X GET "https://api.example.com/api/profile \
 - 400: User not found in Supabase
 - 401: Invalid JWT token
 - 404: Not found
-- 409: Profile already exists
-- 500: Authentication error / Failed to insert profile
+- 409: User's info already exists
+- 500: Failed to insert profile
 
 ## PUT /api/profile
 
@@ -112,7 +112,7 @@ curl -X GET "https://api.example.com/api/profile \
 ```json
 {
   "statusCode" 200,
-  "message": "Profile updated successfully.",
+  "message": "User's info updated successfully.",
 }
 ```
 
@@ -121,7 +121,7 @@ curl -X GET "https://api.example.com/api/profile \
 - 400: User not found in Supabase
 - 401: Invalid JWT token
 - 404: Not found
-- 500: Authentication error / Failed to insert user's profile
+- 500: Failed to insert user's profile
 
 ## GET /api/profile
 
@@ -158,4 +158,4 @@ curl -X GET "https://api.example.com/api/profile \
 - 400: User not found in Supabase
 - 401: Invalid JWT token
 - 404: Not found
-- 500: Authentication error / Failed to get user's profile
+- 500: Failed to get user's profile
