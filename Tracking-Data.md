@@ -109,14 +109,14 @@ curl -X PUT "https://api.example.com/api/tracking/today/(email or google) \
 - 404: Not found
 - 500: Failed to update user's current tracking data
 
-## PUT /api/tracking/today
+## PUT /api/tracking/today/targets
 
 Update user's target tracking data.
 
 ### Request Example
 
 ```bash
-curl -X PUT "https://api.example.com/api/tracking/today/(email or google) \
+curl -X PUT "https://api.example.com/api/tracking/today/targets/(email or google) \
   -H "Authorization": "Bearer $jwtToken" \
   -H "Content-Type": "application/json" \
   -d '{
