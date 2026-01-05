@@ -1,3 +1,6 @@
+> ![NOTE]
+> fastAPI will control success status code 200.
+
 ## GET /health
 
 ### Request Example
@@ -16,6 +19,8 @@ curl -X GET "https://api.example.com/health
 ### Status Codes
 - 200: Success
 - 404: Not found
+
+# Authentication
 
 ## POST /api/auth/google
 
@@ -45,6 +50,8 @@ curl -X GET "https://api.example.com/api/google/auth \
 - 404: Not found
 - 500: Authentication error / Failed to create auth user
 
+# Profile APIs
+
 ## POST /api/profile
 
 Insert user's info into database (users_info table).
@@ -52,7 +59,7 @@ Insert user's info into database (users_info table).
 ### Request Example
 
 ```bash
-curl -X GET "https://api.example.com/api/profile \
+curl -X GET "https://api.example.com/api/profile/(email or google) \
   -H "Authorization": "Bearer $jwtToken" \
   -H "Content-Type": "application/json" \
   -d '{
@@ -90,9 +97,9 @@ Update user's profile.
 ### Request Example
 
 ```bash
-curl -X GET "https://api.example.com/api/profile \
-  -H "Authorization": "Bearer $jwtToken" \
+curl -X GET "https://api.example.com/api/profile/(email or google) \
   -H "Content-Type": "application/json" \
+  -H "Authorization": "Bearer $jwtToken" \
   -d '{
     "ageRange": "61 - 70",  
     "gender": "Female",  
@@ -130,7 +137,7 @@ Get user's profile.
 ### Request Example
 
 ```bash
-curl -X GET "https://api.example.com/api/profile \
+curl -X GET "https://api.example.com/api/profile/(email or google) \
   -H "Authorization": "Bearer $jwtToken" \
 ```
 
@@ -159,3 +166,59 @@ curl -X GET "https://api.example.com/api/profile \
 - 401: Invalid JWT token
 - 404: Not found
 - 500: Failed to get user's profile
+
+# FCM token APIs
+
+## POST /api/fcm-noti/register-device
+
+Register user's device token, check and insert to fcm_tokens table in DB.
+
+### Request Example
+
+```bash
+curl -X GET "https://api.example.com/api/fcm-noti/register-device/(email or google) \
+  -H "Content-Type": "application/json" \
+  -H "Authorization": "Bearer $jwtToken" \
+  -d '{
+    "device_token": $jwtToken,
+    "platform": "mobile",
+  }'
+```
+
+### Response Example
+```json
+{
+  "Device token registered successfully"  
+}
+```
+
+### Status Codes
+- 200: Success
+- 401: Invalid JWT token
+- 404: Not found
+- 500: Failed to register device token
+
+## POST /api/fcm-noti/register-device
+
+Unregister user's device token, delete token from fcm_tokens table in DB.
+
+### Request Example
+
+```bash
+curl -X GET "https://api.example.com/api/fcm-noti/unregister-device/(email or google) \
+  -H "Content-Type": "application/json" \
+  -H "Authorization": "Bearer $jwtToken" \
+```
+
+### Response Example
+```json
+{
+  "Device token unregistered successfully"  
+}
+```
+
+### Status Codes
+- 200: Success
+- 401: Invalid JWT token
+- 404: Not found
+- 500: Failed to delete device token
