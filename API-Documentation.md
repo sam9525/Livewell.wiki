@@ -53,3 +53,5 @@ curl -X GET "https://api.example.com/api/google/auth \
 * # [Profile APIs](Profile-APIs)
 
 * # [FCM Token APIs](FCM-Token-APIs)
+
+* # [Tracking data APIs](Tracking-data-APIs)
