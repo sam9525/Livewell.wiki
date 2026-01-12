@@ -59,3 +59,5 @@ curl -X GET "https://api.example.com/api/google/auth \
 * # [Health APIs](Health-APIs)
 
 * # [Chatbot API](Chatbot-API)
+
+* # [Goal Recommendation APIs](Goal-Recommendation-APIs)
