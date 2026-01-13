@@ -61,3 +61,5 @@ curl -X GET "https://api.example.com/api/google/auth \
 * # [Chatbot API](Chatbot-API)
 
 * # [Goal Recommendation APIs](Goal-Recommendation-APIs)
+
+* # [Local Resources API](Local-Resources-API)
